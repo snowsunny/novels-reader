@@ -1,5 +1,5 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "novels-reader",
   "version": "2.0.2",
   "description": "Web page reader for [ncode.syosetu.com, novel18.syosetu.com, kakuyomu.jp]",
@@ -21,13 +21,15 @@
     }
   ],
   "background": {
-    "scripts": [
-      "background.js"
-    ]
+    "service_worker": "background.js"
   },
-  "permissions": [
-    "tabs"
-  ],
-  "options_page": "html/options.html",
-  "content_security_policy": "script-src 'self' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; object-src 'self'"
+  "permissions": [],
+  "action": {},
+  "options_ui": {
+    "page": "html/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
 }

@@ -121,7 +121,7 @@ div(class="container mx-auto p-4 max-w-screen-lg")
           )
       div(class="grid gap-4")
         div(class="flex items-center")
-          input(v-model="sharedStore.options.autoScroll" id="autoScroll" name="autoScroll" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500")
+          input(v-model="sharedStore.options.highlight.autoScroll" id="autoScroll" name="autoScroll" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500")
           label(for="autoScroll" class="ml-2 text-gray-900 font-semibold") 再生箇所に自動でスクロールする
 
   div(class="mt-20")
@@ -303,16 +303,7 @@ async function onClickImportButton() {
 }
 
 onMounted(async () => {
-  // ここでflowbiteを読み込む様にすると最初のModalは出る様になるけど、その後上手く表示出来ない…まぁ全部Vueで管理した方が良いかって感じ。
-  // flowbite-vueに期待。既にModalはあるけどソース見てもまだちゃんと使えないみたい… https://github.com/themesberg/flowbite-vue/tree/main/src/components
-  await import('flowbite')
-  document.querySelectorAll('[data-tooltip-target]').forEach(triggerEl => {
-    const targetEl = document.getElementById(triggerEl.getAttribute('data-tooltip-target'))
-    const triggerType = triggerEl.getAttribute('data-tooltip-trigger');
-    const placement = triggerEl.getAttribute('data-tooltip-placement');
-
-    new Tooltip(targetEl, triggerEl)
-  })
+  // NOTE: Flowbite tooltip runtime is temporarily disabled to keep options page stable.
 })
 
 window.addEventListener('focus', async () => {

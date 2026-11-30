@@ -1,4 +1,3 @@
-import ExtensionReloader from 'webpack-extension-reloader'
 import { VueLoaderPlugin } from 'vue-loader'
 import PugPlugin from 'pug-plugin'
 import Webpack from 'webpack'
@@ -21,6 +20,7 @@ module.exports = {
     filename: '[name].js',
     path: path.join(__dirname, 'novels-reader-crx'),
   },
+  devtool: 'source-map',
   module: {
     rules: [
       {
@@ -64,13 +64,6 @@ module.exports = {
     new Webpack.ProvidePlugin({
       $: 'jquery',
       jQuery: 'jquery'
-    }),
-    new ExtensionReloader({
-      entries: {
-        contentScript: 'content',
-        background: 'background',
-        extensionPage: ['options', 'html/options']
-      }
     }),
     new VueLoaderPlugin(),
     new PugPlugin({

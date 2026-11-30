@@ -5,9 +5,10 @@ import { createPinia } from 'pinia'
 import useSharedStore from 'stores/shared'
 import App from 'components/options.vue'
 
-const app = createApp(App).use(createPinia())
+const pinia = createPinia()
+const app = createApp(App).use(pinia)
 $(async () => {
-  await useSharedStore().init()
+  await useSharedStore(pinia).init()
   app.mount('#app')
 
   // export & import --------

@@ -4,8 +4,9 @@ import localForage from 'localforage'
 
 export default class OptionsManager {
   constructor() {
+    const extensionVersion = chrome.runtime.getManifest().version
     this.defaultOptions = {
-      version: chrome.app.getDetails().version,
+      version: extensionVersion,
       readSections: {
         title: true,
         foreword: true,
