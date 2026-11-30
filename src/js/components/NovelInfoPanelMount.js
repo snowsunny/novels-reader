@@ -20,7 +20,6 @@ export const mountNovelInfoPanel = (panelStore, onStop) => {
     background: #ffffff;
     border-radius: 12px;
     padding: 0;
-    filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.28));
   `
   document.body.append(hostElement)
 
@@ -29,7 +28,7 @@ export const mountNovelInfoPanel = (panelStore, onStop) => {
   shadow.append(mountPoint)
 
   const style = document.createElement('style')
-  style.textContent = panelStyles
+  style.textContent = [panelStyles, ...(NovelInfoPanel.styles ?? [])].join('\n')
   shadow.append(style)
 
   app = createApp({

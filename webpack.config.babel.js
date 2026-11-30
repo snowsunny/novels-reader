@@ -58,7 +58,11 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.vue$/,
-          loader: 'vue-loader'
+          loader: 'vue-loader',
+          options: {
+            // <style> を文字列として component.styles に格納させる (Shadow DOM へ手動注入するため)
+            customElement: /NovelInfoPanel\.vue$/
+          }
         },
         {
           test: /\.css$/,
@@ -67,7 +71,15 @@ module.exports = (env, argv) => {
         {
           test: /\.sass$/,
           exclude: /novel-info-panel\.sass$/,
-          use: ['css-loader', 'sass-loader'],
+          use: ['css-loader', {
+            loader: 'sass-loader',
+            options: {
+              sassOptions: {
+                syntax: 'indented',
+                indentedSyntax: true
+              }
+            }
+          }],
         },
         {
           test: /novel-info-panel\.sass$/,
