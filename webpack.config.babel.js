@@ -61,13 +61,18 @@ module.exports = (env, argv) => {
           loader: 'vue-loader'
         },
         {
+          test: /\.css$/,
+          use: ['css-loader']
+        },
+        {
           test: /\.sass$/,
-          use: [
-            'css-loader',
-            'postcss-loader',
-            'sass-loader',
-          ]
-        }
+          exclude: /novel-info-panel\.sass$/,
+          use: ['css-loader', 'sass-loader'],
+        },
+        {
+          test: /novel-info-panel\.sass$/,
+          use: ['raw-loader', 'postcss-loader', 'sass-loader'],
+        },
       ]
     },
     plugins: [

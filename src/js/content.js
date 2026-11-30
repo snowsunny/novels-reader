@@ -3,6 +3,9 @@ import Roudokuka from 'roudokuka'
 import pageAnalyzer from 'pageAnalyzer'
 import initializeHead from 'initializer/head'
 import DictionariesManager from 'DictionariesManager'
+import { mountNovelInfoPanel } from 'components/NovelInfoPanelMount'
+import { createPinia } from 'pinia'
+import useNovelStore from 'stores/novel'
 
 // global variables
 let options = null
@@ -11,6 +14,11 @@ let linesInfo = []
 let voices = null
 let analyzer = null
 let dm = null
+let roudokuka = null
+const pinia = createPinia()
+const novelStore = useNovelStore(pinia)
+let shouldContinueReading = false
+let activeUtteranceIndex = null
 
 const getLinesInfo = ($lineElements) => {
   let data = []
@@ -142,37 +150,78 @@ initializeData().then(() => {
     roudokukaOptions.voice = voices[options.voice.typeIndex]
   }
   roudokukaOptions.onend = (e, lineInfo) => {
-    lineUnHighlight()
-    if(linesInfo[lineInfo.index + 1]) {
-      let nextLineElement = linesInfo[lineInfo.index + 1].element
-      lineHighlight(nextLineElement)
+    if(!shouldContinueReading) {
+      return
+    }
+
+    const completedIndex = Number(lineInfo?.index ?? activeUtteranceIndex)
+    if(linesInfo[completedIndex + 1]) {
+      const nextLineIndex = completedIndex + 1
+      novelStore.setPlayback(true, nextLineIndex)
+      lineUnHighlight()
+      lineHighlight(linesInfo[nextLineIndex].element)
       if(options.highlight.autoScroll) {
-        $('html, body').scrollTop(nextLineElement.offset().top - window.innerHeight / 2 + nextLineElement.height() / 2)
+        $('html, body').scrollTop(linesInfo[nextLineIndex].element.offset().top - window.innerHeight / 2 + linesInfo[nextLineIndex].element.height() / 2)
       }
+    } else {
+      novelStore.setPlayback(true, completedIndex)
+      lineUnHighlight()
     }
   }
   roudokukaOptions.onLibrettoEnd = () => {
+    shouldContinueReading = false
+    novelStore.setPlayback(false, null)
+    lineUnHighlight()
     if(options.autoMoveNext) {
       analyzer.module.goToNext()
     }
   }
 
-  let roudokuka = new Roudokuka(linesInfo, roudokukaOptions)
+  roudokuka = new Roudokuka(linesInfo, roudokukaOptions)
+
+  const stopReading = () => {
+    shouldContinueReading = false
+    roudokuka.stop()
+    if(roudokuka.libretto) {
+      roudokuka.libretto.curentLineIndex = -1
+    }
+    lineUnHighlight()
+    novelStore.setPlayback(false, null)
+  }
+
+  novelStore.setPanelState({
+    novelName: analyzer.module.novelName || '',
+    novelId: analyzer.module.novelId || '',
+    domain: analyzer.domain,
+    currentUrl: window.location.href,
+    lineCount: linesInfo.length,
+    isPlaying: false,
+    currentLine: null,
+    novelDictionaryCount: dm.getRubies(dataForRubies.currentNovelDictionary.raw).length,
+    userDictionaryCount: dm.getRubies(dataForRubies.user?.dictionary || '').length
+  })
+  mountNovelInfoPanel(novelStore, stopReading)
+
   roudokuka.onReady().then(() => {
     if(options.autoPlay) {
+      shouldContinueReading = true
+      activeUtteranceIndex = 0
       lineHighlight(linesInfo[0].element)
-      roudokuka.start()
+      roudokuka.start(0)
+      novelStore.setPlayback(true, 0)
     }
   })
 
   $('.controll-button.play').on('click', (e) => {
     let targetPlayButton = $(e.currentTarget)
+    const startIndex = Number(targetPlayButton.data().index)
+    shouldContinueReading = true
+    activeUtteranceIndex = startIndex
     lineUnHighlight()
     lineHighlight(targetPlayButton.parent())
-    roudokuka.start(targetPlayButton.data().index)
+    roudokuka.start(startIndex)
+    novelStore.setPlayback(true, startIndex)
   })
 
-  $('body').append($(`<div class='controll-button stop'><i class='fa fa-stop-circle' aria-hidden='true'></div>`).click((e) => {
-    roudokuka.stop()
-  }))
+  $('body').append($(`<div class='controll-button stop'><i class='fa fa-stop-circle' aria-hidden='true'></div>`).click(stopReading))
 })
