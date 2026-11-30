@@ -2,9 +2,16 @@ import { VueLoaderPlugin } from 'vue-loader'
 import PugPlugin from 'pug-plugin'
 import Webpack from 'webpack'
 import path from 'path'
+import fs from 'fs'
+
+const reloadTokenPath = path.join(__dirname, 'novels-reader-crx/reload-token.json')
 
 module.exports = (env, argv) => {
   const isDevelopment = argv?.mode !== 'production'
+
+  if(!isDevelopment && fs.existsSync(reloadTokenPath)) {
+    fs.rmSync(reloadTokenPath)
+  }
 
   return {
     entry: {
@@ -71,14 +78,14 @@ module.exports = (env, argv) => {
       new Webpack.DefinePlugin({
         __DEV__: JSON.stringify(isDevelopment)
       }),
-      {
+      ...(isDevelopment ? [{
         apply: (compiler) => {
           compiler.hooks.thisCompilation.tap('DevReloadTokenPlugin', (compilation) => {
             const token = JSON.stringify({ token: Date.now() })
             compilation.emitAsset('reload-token.json', new Webpack.sources.RawSource(token))
           })
         }
-      },
+      }] : []),
       new VueLoaderPlugin(),
       new PugPlugin({
         pretty: true,
