@@ -3,74 +3,89 @@ import PugPlugin from 'pug-plugin'
 import Webpack from 'webpack'
 import path from 'path'
 
-module.exports = {
-  entry: {
-    'content': './src/js/content.js',
-    'background': './src/js/background.js',
-    'options': './src/js/options.js',
-    'html/options': './src/pug/options.pug'
-  },
-  resolve: {
-    modules: [
-      path.resolve(__dirname, 'src/js'),
-      'node_modules'
-    ]
-  },
-  output: {
-    filename: '[name].js',
-    path: path.join(__dirname, 'novels-reader-crx'),
-  },
-  devtool: 'source-map',
-  module: {
-    rules: [
-      {
-        test: /\.js$/,
-        exclude: /node_modules/,
-        loader: 'babel-loader'
-      },
-      {
-        test: /\.pug$/,
-        oneOf: [
-          {
-            resourceQuery: /^\?vue/u,
-            loader: PugPlugin.loader,
-            options: {
-              method: 'html',
+module.exports = (env, argv) => {
+  const isDevelopment = argv?.mode !== 'production'
+
+  return {
+    entry: {
+      'content': './src/js/content.js',
+      'background': './src/js/background.js',
+      'options': './src/js/options.js',
+      'html/options': './src/pug/options.pug'
+    },
+    resolve: {
+      modules: [
+        path.resolve(__dirname, 'src/js'),
+        'node_modules'
+      ]
+    },
+    output: {
+      filename: '[name].js',
+      path: path.join(__dirname, 'novels-reader-crx'),
+    },
+    devtool: 'source-map',
+    module: {
+      rules: [
+        {
+          test: /\.js$/,
+          exclude: /node_modules/,
+          loader: 'babel-loader'
+        },
+        {
+          test: /\.pug$/,
+          oneOf: [
+            {
+              resourceQuery: /^\?vue/u,
+              loader: PugPlugin.loader,
+              options: {
+                method: 'html',
+              },
             },
-          },
-          {
-            loader: PugPlugin.loader,
-            options: {
-              method: 'compile',
+            {
+              loader: PugPlugin.loader,
+              options: {
+                method: 'compile',
+              },
             },
-          },
-        ],
-      },
+          ],
+        },
+        {
+          test: /\.vue$/,
+          loader: 'vue-loader'
+        },
+        {
+          test: /\.sass$/,
+          use: [
+            'css-loader',
+            'postcss-loader',
+            'sass-loader',
+          ]
+        }
+      ]
+    },
+    plugins: [
+      new Webpack.ProvidePlugin({
+        $: 'jquery',
+        jQuery: 'jquery'
+      }),
+      new Webpack.DefinePlugin({
+        __DEV__: JSON.stringify(isDevelopment)
+      }),
       {
-        test: /\.vue$/,
-        loader: 'vue-loader'
+        apply: (compiler) => {
+          compiler.hooks.thisCompilation.tap('DevReloadTokenPlugin', (compilation) => {
+            const token = JSON.stringify({ token: Date.now() })
+            compilation.emitAsset('reload-token.json', new Webpack.sources.RawSource(token))
+          })
+        }
       },
-      {
-        test: /\.sass$/,
-        use: [
-          'css-loader',
-          'postcss-loader',
-          'sass-loader',
-        ]
-      }
+      new VueLoaderPlugin(),
+      new PugPlugin({
+        pretty: true,
+        extractCss: {
+          filename: 'css/[name].css'
+        }
+      })
     ]
-  },
-  plugins: [
-    new Webpack.ProvidePlugin({
-      $: 'jquery',
-      jQuery: 'jquery'
-    }),
-    new VueLoaderPlugin(),
-    new PugPlugin({
-      pretty: true,
-      extractCss: {
-        filename: 'css/[name].css'
-      }
-    })
-  ]
+  }
 }

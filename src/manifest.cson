@@ -18,7 +18,7 @@ content_scripts: [
 background:
   service_worker: 'background.js'
 
-permissions: []
+permissions: ['alarms']
 
 action: {}
 

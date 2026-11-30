@@ -99,6 +99,7 @@ const initializeData = async () => {
     }
   })
 }
+
 initializeData().then(() => {
   initializeHead(options)
 
