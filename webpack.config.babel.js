@@ -71,15 +71,19 @@ module.exports = (env, argv) => {
         {
           test: /\.sass$/,
           exclude: /novel-info-panel\.sass$/,
-          use: ['css-loader', {
-            loader: 'sass-loader',
-            options: {
-              sassOptions: {
-                syntax: 'indented',
-                indentedSyntax: true
+          use: [
+            'css-loader',
+            'postcss-loader',
+            {
+              loader: 'sass-loader',
+              options: {
+                sassOptions: {
+                  syntax: 'indented',
+                  indentedSyntax: true
+                }
               }
             }
-          }],
+          ],
         },
         {
           test: /novel-info-panel\.sass$/,
@@ -93,7 +97,10 @@ module.exports = (env, argv) => {
         jQuery: 'jquery'
       }),
       new Webpack.DefinePlugin({
-        __DEV__: JSON.stringify(isDevelopment)
+        __DEV__: JSON.stringify(isDevelopment),
+        __VUE_OPTIONS_API__: JSON.stringify(true),
+        __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
+        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(false)
       }),
       ...(isDevelopment ? [{
         apply: (compiler) => {

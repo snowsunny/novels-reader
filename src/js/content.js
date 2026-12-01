@@ -149,6 +149,15 @@ initializeData().then(() => {
   if(options.voice.typeIndex != undefined && options.voice.typeIndex != -1) {
     roudokukaOptions.voice = voices[options.voice.typeIndex]
   }
+  roudokukaOptions.onstart = (e, lineInfo) => {
+    const startedIndex = Number(lineInfo?.index ?? activeUtteranceIndex ?? 0)
+    activeUtteranceIndex = startedIndex
+    novelStore.setPlayback(true, startedIndex)
+  }
+  roudokukaOptions.onerror = () => {
+    shouldContinueReading = false
+    novelStore.setPlayback(false, activeUtteranceIndex)
+  }
   roudokukaOptions.onend = (e, lineInfo) => {
     if(!shouldContinueReading) {
       return
@@ -157,14 +166,14 @@ initializeData().then(() => {
     const completedIndex = Number(lineInfo?.index ?? activeUtteranceIndex)
     if(linesInfo[completedIndex + 1]) {
       const nextLineIndex = completedIndex + 1
-      novelStore.setPlayback(true, nextLineIndex)
+      novelStore.setCurrentLine(nextLineIndex)
       lineUnHighlight()
       lineHighlight(linesInfo[nextLineIndex].element)
       if(options.highlight.autoScroll) {
         $('html, body').scrollTop(linesInfo[nextLineIndex].element.offset().top - window.innerHeight / 2 + linesInfo[nextLineIndex].element.height() / 2)
       }
     } else {
-      novelStore.setPlayback(true, completedIndex)
+      novelStore.setCurrentLine(completedIndex)
       lineUnHighlight()
     }
   }
@@ -208,7 +217,7 @@ initializeData().then(() => {
       activeUtteranceIndex = 0
       lineHighlight(linesInfo[0].element)
       roudokuka.start(0)
-      novelStore.setPlayback(true, 0)
+      novelStore.setCurrentLine(0)
     }
   })
 
@@ -220,7 +229,7 @@ initializeData().then(() => {
     lineUnHighlight()
     lineHighlight(targetPlayButton.parent())
     roudokuka.start(startIndex)
-    novelStore.setPlayback(true, startIndex)
+    novelStore.setCurrentLine(startIndex)
   })
 
   $('body').append($(`<div class='controll-button stop'><i class='fa fa-stop-circle' aria-hidden='true'></div>`).click(stopReading))

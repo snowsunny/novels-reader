@@ -13,11 +13,11 @@
           type="button"
           @click="collapsed = !collapsed"
         ) {{ collapsed ? '開く' : '折りたたむ' }}
-        button(
-          class="cursor-pointer rounded-md border border-slate-300 bg-white px-[7px] py-[5px] text-center text-xs text-slate-700"
-          type="button"
-          @click="$emit('close')"
-        ) 閉じる
+        //- button(
+        //-   class="cursor-pointer rounded-md border border-slate-300 bg-white px-[7px] py-[5px] text-center text-xs text-slate-700"
+        //-   type="button"
+        //-   @click="$emit('close')"
+        //- ) 閉じる
 
     div(class="max-h-[calc(100vh-90px)] overflow-y-auto px-[14px] pb-[14px] pt-3" v-if="!collapsed")
       dl(class="m-0 [&>div]:m-0 [&>div]:grid [&>div]:grid-cols-[88px_minmax(0,1fr)] [&>div]:gap-2 [&>div]:border-b [&>div]:border-[#edf2f7] [&>div]:py-[7px] [&_dt]:text-xs [&_dt]:font-bold [&_dt]:text-slate-500 [&_dd]:m-0 [&_dd]:min-w-0 [&_dd]:text-xs [&_dd]:text-slate-800 [&_dd]:[overflow-wrap:anywhere]")
