@@ -47420,24 +47420,28 @@ initializeData().then(function () {
   if (options.voice.typeIndex != undefined && options.voice.typeIndex != -1) {
     roudokukaOptions.voice = voices[options.voice.typeIndex];
   }
-  roudokukaOptions.onstart = function (e, lineInfo) {
-    var _ref2, _lineInfo$index;
-    var startedIndex = Number((_ref2 = (_lineInfo$index = lineInfo === null || lineInfo === void 0 ? void 0 : lineInfo.index) !== null && _lineInfo$index !== void 0 ? _lineInfo$index : activeUtteranceIndex) !== null && _ref2 !== void 0 ? _ref2 : 0);
+  roudokukaOptions.onstart = function () {
+    var startedIndex = Number(activeUtteranceIndex !== null && activeUtteranceIndex !== void 0 ? activeUtteranceIndex : 0);
     activeUtteranceIndex = startedIndex;
     novelStore.setPlayback(true, startedIndex);
   };
-  roudokukaOptions.onerror = function () {
+  roudokukaOptions.onerror = function (e) {
+    // speechSynthesis.cancel() に伴う中断は通常フローなので停止扱いにしない
+    if ((e === null || e === void 0 ? void 0 : e.error) === 'canceled' || (e === null || e === void 0 ? void 0 : e.error) === 'interrupted') {
+      return;
+    }
     shouldContinueReading = false;
     novelStore.setPlayback(false, activeUtteranceIndex);
   };
   roudokukaOptions.onend = function (e, lineInfo) {
-    var _lineInfo$index2;
+    var _lineInfo$index;
     if (!shouldContinueReading) {
       return;
     }
-    var completedIndex = Number((_lineInfo$index2 = lineInfo === null || lineInfo === void 0 ? void 0 : lineInfo.index) !== null && _lineInfo$index2 !== void 0 ? _lineInfo$index2 : activeUtteranceIndex);
+    var completedIndex = Number((_lineInfo$index = lineInfo === null || lineInfo === void 0 ? void 0 : lineInfo.index) !== null && _lineInfo$index !== void 0 ? _lineInfo$index : activeUtteranceIndex);
     if (linesInfo[completedIndex + 1]) {
       var nextLineIndex = completedIndex + 1;
+      activeUtteranceIndex = nextLineIndex;
       novelStore.setCurrentLine(nextLineIndex);
       lineUnHighlight();
       lineHighlight(linesInfo[nextLineIndex].element);
@@ -47445,6 +47449,7 @@ initializeData().then(function () {
         $('html, body').scrollTop(linesInfo[nextLineIndex].element.offset().top - window.innerHeight / 2 + linesInfo[nextLineIndex].element.height() / 2);
       }
     } else {
+      activeUtteranceIndex = completedIndex;
       novelStore.setCurrentLine(completedIndex);
       lineUnHighlight();
     }

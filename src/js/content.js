@@ -149,12 +149,16 @@ initializeData().then(() => {
   if(options.voice.typeIndex != undefined && options.voice.typeIndex != -1) {
     roudokukaOptions.voice = voices[options.voice.typeIndex]
   }
-  roudokukaOptions.onstart = (e, lineInfo) => {
-    const startedIndex = Number(lineInfo?.index ?? activeUtteranceIndex ?? 0)
+  roudokukaOptions.onstart = () => {
+    const startedIndex = Number(activeUtteranceIndex ?? 0)
     activeUtteranceIndex = startedIndex
     novelStore.setPlayback(true, startedIndex)
   }
-  roudokukaOptions.onerror = () => {
+  roudokukaOptions.onerror = (e) => {
+    // speechSynthesis.cancel() に伴う中断は通常フローなので停止扱いにしない
+    if(e?.error === 'canceled' || e?.error === 'interrupted') {
+      return
+    }
     shouldContinueReading = false
     novelStore.setPlayback(false, activeUtteranceIndex)
   }
@@ -166,6 +170,7 @@ initializeData().then(() => {
     const completedIndex = Number(lineInfo?.index ?? activeUtteranceIndex)
     if(linesInfo[completedIndex + 1]) {
       const nextLineIndex = completedIndex + 1
+      activeUtteranceIndex = nextLineIndex
       novelStore.setCurrentLine(nextLineIndex)
       lineUnHighlight()
       lineHighlight(linesInfo[nextLineIndex].element)
@@ -173,6 +178,7 @@ initializeData().then(() => {
         $('html, body').scrollTop(linesInfo[nextLineIndex].element.offset().top - window.innerHeight / 2 + linesInfo[nextLineIndex].element.height() / 2)
       }
     } else {
+      activeUtteranceIndex = completedIndex
       novelStore.setCurrentLine(completedIndex)
       lineUnHighlight()
     }
