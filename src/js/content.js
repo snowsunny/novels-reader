@@ -215,7 +215,7 @@ initializeData().then(() => {
     novelDictionaryCount: dm.getRubies(dataForRubies.currentNovelDictionary.raw).length,
     userDictionaryCount: dm.getRubies(dataForRubies.user?.dictionary || '').length
   })
-  mountNovelInfoPanel(novelStore, stopReading)
+  mountNovelInfoPanel(pinia, stopReading)
 
   roudokuka.onReady().then(() => {
     if(options.autoPlay) {

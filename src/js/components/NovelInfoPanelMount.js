@@ -5,9 +5,9 @@ import panelStyles from '../../sass/novel-info-panel.sass'
 let hostElement = null
 let app = null
 
-export const mountNovelInfoPanel = (panelStore, onStop) => {
+export const mountNovelInfoPanel = (pinia, onStop) => {
   if(hostElement) {
-    return panelStore
+    return
   }
 
   hostElement = document.createElement('div')
@@ -34,7 +34,6 @@ export const mountNovelInfoPanel = (panelStore, onStop) => {
   app = createApp({
     render() {
       return h(NovelInfoPanel, {
-        ...panelStore.panelState,
         onClose: () => {
           app?.unmount()
           hostElement?.remove()
@@ -45,7 +44,6 @@ export const mountNovelInfoPanel = (panelStore, onStop) => {
       })
     }
   })
+  app.use(pinia)
   app.mount(mountPoint)
-
-  return panelStore
 }
