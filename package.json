@@ -33,9 +33,8 @@
     "vue": "^3.5.46"
   },
   "scripts": {
-    "build": "gulp; webpack --mode production",
     "dev": "gulp; webpack --mode development -w",
-    "dev:build": "gulp; webpack --mode development",
-    "dev:watch": "gulp; webpack --mode development -w"
+    "build": "gulp; webpack --mode production",
+    "dev:build": "gulp; webpack --mode development"
   }
 }

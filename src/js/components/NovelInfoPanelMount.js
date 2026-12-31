@@ -17,8 +17,6 @@ export const mountNovelInfoPanel = (pinia, onStop) => {
     right: 12px;
     bottom: 12px;
     z-index: 2147483647;
-    background: #ffffff;
-    border-radius: 12px;
     padding: 0;
   `
   document.body.append(hostElement)
@@ -34,6 +32,7 @@ export const mountNovelInfoPanel = (pinia, onStop) => {
   app = createApp({
     render() {
       return h(NovelInfoPanel, {
+        logoUrl: chrome.runtime.getURL('img/logo.png'),
         onClose: () => {
           app?.unmount()
           hostElement?.remove()

@@ -1011,6 +1011,9 @@ input[type="range"]::-ms-fill-lower {
 .grid {
   display: grid;
 }
+.h-12 {
+  height: 3rem;
+}
 .h-2 {
   height: 0.5rem;
 }
@@ -1029,6 +1032,9 @@ input[type="range"]::-ms-fill-lower {
 .h-96 {
   height: 24rem;
 }
+.h-full {
+  height: 100%;
+}
 .max-h-\[72px\] {
   max-height: 72px;
 }
@@ -1041,6 +1047,9 @@ input[type="range"]::-ms-fill-lower {
 .w-1\/2 {
   width: 50%;
 }
+.w-12 {
+  width: 3rem;
+}
 .w-2 {
   width: 0.5rem;
 }
@@ -1049,9 +1058,6 @@ input[type="range"]::-ms-fill-lower {
 }
 .w-64 {
   width: 16rem;
-}
-.w-\[320px\] {
-  width: 320px;
 }
 .w-\[360px\] {
   width: 360px;
@@ -1157,6 +1163,9 @@ input[type="range"]::-ms-fill-lower {
 .border {
   border-width: 1px;
 }
+.border-0 {
+  border-width: 0px;
+}
 .border-b {
   border-bottom-width: 1px;
 }
@@ -1227,6 +1236,17 @@ input[type="range"]::-ms-fill-lower {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
+.bg-\[\#5f5799\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(95 87 153 / var(--tw-bg-opacity, 1));
+}
+.object-contain {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.p-1 {
+  padding: 0.25rem;
+}
 .p-2\.5 {
   padding: 0.625rem;
 }
@@ -1238,6 +1258,12 @@ input[type="range"]::-ms-fill-lower {
 }
 .p-4 {
   padding: 1rem;
+}
+.p-5 {
+  padding: 1.25rem;
+}
+.p-2 {
+  padding: 0.5rem;
 }
 .px-3 {
   padding-left: 0.75rem;
@@ -1393,6 +1419,11 @@ input[type="range"]::-ms-fill-lower {
 .filter {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
 .transition-opacity {
   transition-property: opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -1450,6 +1481,11 @@ body .header {
 .visited\:text-purple-600:visited {
   color: rgb(126 58 242 );
 }
+.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
 .hover\:bg-orange-500:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(255 90 31 / var(--tw-bg-opacity, 1));
@@ -1485,6 +1521,18 @@ body .header {
 .focus\:ring-sky-200:focus {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(186 230 253 / var(--tw-ring-opacity, 1));
+}
+.focus-visible\:outline:focus-visible {
+  outline-style: solid;
+}
+.focus-visible\:outline-2:focus-visible {
+  outline-width: 2px;
+}
+.focus-visible\:outline-offset-2:focus-visible {
+  outline-offset: 2px;
+}
+.focus-visible\:outline-blue-600:focus-visible {
+  outline-color: #1C64F2;
 }
 .dark\:bg-gray-700:is(.dark *) {
   --tw-bg-opacity: 1;
