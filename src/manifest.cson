@@ -20,7 +20,11 @@ background:
 
 permissions: ['alarms']
 
-action: {}
+icons:
+  128: 'img/logo.png'
+
+action:
+  default_icon: 'img/logo.png'
 
 options_ui:
   page: 'html/options.html'
